@@ -1,0 +1,138 @@
+# Roadmap
+
+## Phase 1 — Project Setup
+**Goal:** Establish the project foundation.
+
+### Tasks
+- Initialize React frontend
+- Initialize Node.js + Express backend
+- Configure MongoDB connection
+- Set up project folder structure
+- Configure environment variables
+- Set up Git repository
+
+**Deliverable**
+- Full-stack project running locally.
+
+---
+
+## Phase 2 — Authentication (JWT)
+
+**Goal:** Learn and implement JWT-based authentication from scratch.
+
+### Tasks
+- Understand authentication vs authorization
+- Design the User schema
+- Implement user registration
+- Hash passwords using bcrypt
+- Implement user login
+- Generate JWT access tokens
+- Verify JWT on protected routes
+- Create authentication middleware
+- Implement logout on the client
+- Understand token expiration and security best practices
+
+**Deliverable**
+- Secure JWT-based authentication system.
+
+---
+
+## Phase 3 — Idea Management
+
+**Goal:** Build the core CRUD functionality.
+
+### Tasks
+- Design the Idea schema
+- Create new ideas
+- Retrieve user's ideas
+- Update existing ideas
+- Delete ideas
+- Add tags/categories
+- Set priority and status
+- Associate ideas with authenticated users
+
+**Deliverable**
+- Fully functional idea management system.
+
+---
+
+## Phase 4 — Dashboard
+
+**Goal:** Improve idea organization and accessibility.
+
+### Tasks
+- Display idea cards
+- Search ideas
+- Filter by tags, priority, and status
+- Sort by creation date or priority
+- Display idea statistics
+
+**Deliverable**
+- Interactive dashboard for managing ideas.
+
+---
+
+## Phase 5 — Reminder System
+
+**Goal:** Help users revisit forgotten ideas.
+
+### Tasks
+- Design reminder model
+- Schedule reminders
+- Background reminder service
+- Send reminder notifications
+- Mark reminders as completed or snoozed
+
+**Deliverable**
+- Automated reminder functionality.
+
+---
+
+## Phase 6 — User Experience
+
+**Goal:** Polish the application.
+
+### Tasks
+- Responsive UI
+- Loading and empty states
+- Error handling
+- Toast notifications
+- Form validation
+- Confirmation dialogs
+
+**Deliverable**
+- Smooth and intuitive user experience.
+
+---
+
+## Phase 7 — Testing & Deployment
+
+**Goal:** Prepare the application for production.
+
+### Tasks
+- Test authentication flows
+- Test API endpoints
+- Test frontend functionality
+- Fix bugs
+- Deploy frontend
+- Deploy backend
+- Configure production database
+- Secure environment variables
+
+**Deliverable**
+- Production-ready application.
+
+---
+
+# Future Improvements
+
+- Google OAuth login
+- AI-generated idea summaries
+- Smart reminder scheduling
+- Markdown support
+- File and image attachments
+- Calendar integration
+- Email notifications
+- Collaboration features
+- Mobile application
+- Analytics dashboard
