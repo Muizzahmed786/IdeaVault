@@ -88,12 +88,18 @@ export const getIdeas = async (req, res) => {
       sortOptions = { title: 1 };
     } else if (sort === 'title_desc') {
       sortOptions = { title: -1 };
-    } else if (sort === 'priority') {
-      // Custom sorting can be handled or done on client side
-      sortOptions = { priority: -1, createdAt: -1 };
     }
 
-    const ideas = await Idea.find(query).sort(sortOptions);
+    let ideas = await Idea.find(query).sort(sortOptions);
+
+    // Custom priority sorting if requested
+    if (sort === 'priority_desc') {
+      const priorityMap = { High: 3, Medium: 2, Low: 1 };
+      ideas.sort((a, b) => (priorityMap[b.priority] || 0) - (priorityMap[a.priority] || 0));
+    } else if (sort === 'priority_asc') {
+      const priorityMap = { High: 3, Medium: 2, Low: 1 };
+      ideas.sort((a, b) => (priorityMap[a.priority] || 0) - (priorityMap[b.priority] || 0));
+    }
 
     // Also get overall counts for dashboard statistics
     const allUserIdeas = await Idea.find({ user: req.user._id });

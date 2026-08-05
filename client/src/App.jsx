@@ -4,10 +4,14 @@ import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import IdeasDashboard from './pages/IdeasDashboard';
+import ReminderNotificationBanner from './components/ReminderNotificationBanner';
+import RemindersListModal from './components/RemindersListModal';
 
 const MainContent = () => {
   const { user, isAuthenticated, loading } = useAuth();
   const [activeTab, setActiveTab] = useState('login');
+  const [dueCount, setDueCount] = useState(0);
+  const [isRemindersModalOpen, setIsRemindersModalOpen] = useState(false);
 
   if (loading) {
     return (
@@ -20,7 +24,23 @@ const MainContent = () => {
 
   return (
     <div className="min-h-screen flex flex-col relative z-10">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Navbar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        dueCount={dueCount}
+        onOpenRemindersModal={() => setIsRemindersModalOpen(true)}
+      />
+
+      {isAuthenticated && (
+        <>
+          <ReminderNotificationBanner onRefreshCount={(count) => setDueCount(count)} />
+          <RemindersListModal
+            isOpen={isRemindersModalOpen}
+            onClose={() => setIsRemindersModalOpen(false)}
+            onRefreshCount={(count) => setDueCount(count)}
+          />
+        </>
+      )}
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col">
         {isAuthenticated ? (

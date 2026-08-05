@@ -60,11 +60,11 @@
 **Goal:** Improve idea organization and accessibility.
 
 ### Tasks
-- Display idea cards
-- Search ideas
-- Filter by tags, priority, and status
-- Sort by creation date or priority
-- Display idea statistics
+- [x] Display idea cards
+- [x] Search ideas
+- [x] Filter by tags, priority, and status
+- [x] Sort by creation date or priority
+- [x] Display idea statistics
 
 **Deliverable**
 - Interactive dashboard for managing ideas.
@@ -76,11 +76,11 @@
 **Goal:** Help users revisit forgotten ideas.
 
 ### Tasks
-- Design reminder model
-- Schedule reminders
-- Background reminder service
-- Send reminder notifications
-- Mark reminders as completed or snoozed
+- [x] Design reminder model
+- [x] Schedule reminders
+- [x] Background reminder service
+- [x] Send reminder notifications
+- [x] Mark reminders as completed or snoozed
 
 **Deliverable**
 - Automated reminder functionality.
