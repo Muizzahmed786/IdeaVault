@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createReminderApi } from '../services/reminderService';
 
 const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
@@ -6,6 +6,24 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
   const [note, setNote] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setRemindAt('');
+      setNote('');
+      setError('');
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen && !loading) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, loading, onClose]);
 
   if (!isOpen || !idea) return null;
 
@@ -18,6 +36,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
       .toISOString()
       .slice(0, 16);
     setRemindAt(localIso);
+    setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -25,7 +44,18 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
     setError('');
 
     if (!remindAt) {
-      setError('Please select a reminder date and time');
+      setError('Please select a reminder date and time.');
+      return;
+    }
+
+    const selectedTime = new Date(remindAt).getTime();
+    if (isNaN(selectedTime)) {
+      setError('Please enter a valid date and time.');
+      return;
+    }
+
+    if (selectedTime <= Date.now()) {
+      setError('Reminder date & time must be in the future.');
       return;
     }
 
@@ -34,7 +64,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
       await createReminderApi({
         ideaId: idea._id,
         remindAt: new Date(remindAt).toISOString(),
-        note,
+        note: note.trim(),
       });
 
       onSuccess(`Reminder scheduled for "${idea.title}"!`);
@@ -47,8 +77,8 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="glass-panel w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-slate-700 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="glass-panel w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-slate-700 relative animate-slide-in">
         {/* Top Header Bar */}
         <div className="h-1.5 gradient-btn w-full"></div>
 
@@ -73,6 +103,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
           >
@@ -85,8 +116,8 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span>{error}</span>
@@ -131,7 +162,10 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
             <input
               type="datetime-local"
               value={remindAt}
-              onChange={(e) => setRemindAt(e.target.value)}
+              onChange={(e) => {
+                setRemindAt(e.target.value);
+                setError('');
+              }}
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition-all"
               required
             />
