@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { createIdeaApi, updateIdeaApi } from '../services/ideaService';
 
 const CATEGORY_OPTIONS = ['General', 'Work', 'Personal', 'Side Project', 'Business', 'Tech'];
+const TITLE_MAX_LENGTH = 100;
+const DESC_MAX_LENGTH = 2000;
 
 const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
   const isEditing = Boolean(initialData);
@@ -15,6 +17,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
     status: 'Draft',
   });
 
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -38,27 +41,49 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
         status: 'Draft',
       });
     }
+    setFieldErrors({});
     setError('');
   }, [initialData, isOpen]);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen && !loading) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, loading, onClose]);
+
   if (!isOpen) return null;
+
+  const validateField = (name, value) => {
+    let err = '';
+    if (name === 'title') {
+      if (!value.trim()) err = 'Title is required.';
+      else if (value.length > TITLE_MAX_LENGTH) err = `Title cannot exceed ${TITLE_MAX_LENGTH} characters.`;
+    } else if (name === 'description') {
+      if (!value.trim()) err = 'Description is required.';
+      else if (value.length > DESC_MAX_LENGTH) err = `Description cannot exceed ${DESC_MAX_LENGTH} characters.`;
+    }
+    setFieldErrors((prev) => ({ ...prev, [name]: err }));
+    return err;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    validateField(name, value);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
-    if (!formData.title.trim()) {
-      setError('Please provide a title for your idea');
-      return;
-    }
+    const titleErr = validateField('title', formData.title);
+    const descErr = validateField('description', formData.description);
 
-    if (!formData.description.trim()) {
-      setError('Please provide a description');
+    if (titleErr || descErr) {
       return;
     }
 
@@ -66,8 +91,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
       setLoading(true);
 
       const payload = {
-        title: formData.title,
-        description: formData.description,
+        title: formData.title.trim(),
+        description: formData.description.trim(),
         category: formData.category,
         tags: formData.tags,
         priority: formData.priority,
@@ -90,8 +115,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="glass-panel w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700/60 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+      <div className="glass-panel w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700/60 relative animate-slide-in">
         {/* Header gradient bar */}
         <div className="h-1.5 gradient-btn w-full"></div>
 
@@ -106,6 +131,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
           >
@@ -118,8 +144,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           {error && (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span>{error}</span>
@@ -128,18 +154,27 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
           {/* Title */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Title <span className="text-rose-400">*</span>
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-semibold text-slate-300">
+                Title <span className="text-rose-400">*</span>
+              </label>
+              <span className={`text-[10px] ${formData.title.length > TITLE_MAX_LENGTH ? 'text-rose-400 font-bold' : 'text-slate-500'}`}>
+                {formData.title.length}/{TITLE_MAX_LENGTH}
+              </span>
+            </div>
             <input
               type="text"
               name="title"
               value={formData.title}
               onChange={handleChange}
               placeholder="e.g. AI-Powered Meal Planner"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600"
-              required
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border ${
+                fieldErrors.title ? 'border-rose-500/80 focus:border-rose-500' : 'border-slate-800 focus:border-indigo-500'
+              } text-slate-100 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600`}
             />
+            {fieldErrors.title && (
+              <p className="mt-1 text-[11px] text-rose-400 font-medium">{fieldErrors.title}</p>
+            )}
           </div>
 
           {/* Category & Tags Row */}
@@ -179,18 +214,27 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Description <span className="text-rose-400">*</span>
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-xs font-semibold text-slate-300">
+                Description <span className="text-rose-400">*</span>
+              </label>
+              <span className={`text-[10px] ${formData.description.length > DESC_MAX_LENGTH ? 'text-rose-400 font-bold' : 'text-slate-500'}`}>
+                {formData.description.length}/{DESC_MAX_LENGTH}
+              </span>
+            </div>
             <textarea
               name="description"
               rows={4}
               value={formData.description}
               onChange={handleChange}
               placeholder="Describe your idea in detail, what problem it solves, key features..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600 resize-none"
-              required
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border ${
+                fieldErrors.description ? 'border-rose-500/80 focus:border-rose-500' : 'border-slate-800 focus:border-indigo-500'
+              } text-slate-100 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600 resize-none`}
             />
+            {fieldErrors.description && (
+              <p className="mt-1 text-[11px] text-rose-400 font-medium">{fieldErrors.description}</p>
+            )}
           </div>
 
           {/* Priority & Status Row */}

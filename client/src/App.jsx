@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -42,7 +44,7 @@ const MainContent = () => {
         </>
       )}
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-8 flex flex-col">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
         {isAuthenticated ? (
           <IdeasDashboard />
         ) : (
@@ -61,17 +63,21 @@ const MainContent = () => {
 
 const App = () => {
   return (
-    <AuthProvider>
-      <div className="relative min-h-screen bg-[#0b0f19]">
-        {/* Glow Background Orbs */}
-        <div className="glow-background">
-          <div className="glow-orb-1"></div>
-          <div className="glow-orb-2"></div>
-        </div>
+    <ErrorBoundary>
+      <AuthProvider>
+        <ToastProvider>
+          <div className="relative min-h-screen bg-[#0b0f19]">
+            {/* Glow Background Orbs */}
+            <div className="glow-background">
+              <div className="glow-orb-1"></div>
+              <div className="glow-orb-2"></div>
+            </div>
 
-        <MainContent />
-      </div>
-    </AuthProvider>
+            <MainContent />
+          </div>
+        </ToastProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 };
 
