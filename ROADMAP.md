@@ -9,7 +9,6 @@
 - Configure MongoDB connection
 - Set up project folder structure
 - Configure environment variables
-- Set up Git repository
 
 **Deliverable**
 - Full-stack project running locally.
