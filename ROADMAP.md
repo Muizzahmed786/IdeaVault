@@ -20,16 +20,16 @@
 **Goal:** Learn and implement JWT-based authentication from scratch.
 
 ### Tasks
-- Understand authentication vs authorization
-- Design the User schema
-- Implement user registration
-- Hash passwords using bcrypt
-- Implement user login
-- Generate JWT access tokens
-- Verify JWT on protected routes
-- Create authentication middleware
-- Implement logout on the client
-- Understand token expiration and security best practices
+- [x] Understand authentication vs authorization
+- [x] Design the User schema
+- [x] Implement user registration
+- [x] Hash passwords using bcrypt
+- [x] Implement user login
+- [x] Generate JWT access tokens
+- [x] Verify JWT on protected routes
+- [x] Create authentication middleware
+- [x] Implement logout on the client
+- [x] Understand token expiration and security best practices
 
 **Deliverable**
 - Secure JWT-based authentication system.
@@ -41,14 +41,14 @@
 **Goal:** Build the core CRUD functionality.
 
 ### Tasks
-- Design the Idea schema
-- Create new ideas
-- Retrieve user's ideas
-- Update existing ideas
-- Delete ideas
-- Add tags/categories
-- Set priority and status
-- Associate ideas with authenticated users
+- [x] Design the Idea schema
+- [x] Create new ideas
+- [x] Retrieve user's ideas
+- [x] Update existing ideas
+- [x] Delete ideas
+- [x] Add tags/categories
+- [x] Set priority and status
+- [x] Associate ideas with authenticated users
 
 **Deliverable**
 - Fully functional idea management system.
