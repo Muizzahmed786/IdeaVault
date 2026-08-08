@@ -3,6 +3,10 @@ import { getIdeasApi, updateIdeaApi, deleteIdeaApi } from '../services/ideaServi
 import IdeaCard from '../components/IdeaCard';
 import IdeaFormModal from '../components/IdeaFormModal';
 import ReminderModal from '../components/ReminderModal';
+import ConfirmationModal from '../components/ConfirmationModal';
+import IdeaCardSkeleton from '../components/IdeaCardSkeleton';
+import EmptyState from '../components/EmptyState';
+import { useToast } from '../context/ToastContext';
 
 const CATEGORY_OPTIONS = ['All', 'General', 'Work', 'Personal', 'Side Project', 'Business', 'Tech'];
 const PRIORITY_OPTIONS = ['All', 'Low', 'Medium', 'High'];
@@ -45,15 +49,8 @@ const IdeasDashboard = () => {
   const [deletingIdea, setDeletingIdea] = useState(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
-  // Toast notification state
-  const [toast, setToast] = useState({ message: '', type: '' });
-
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => {
-      setToast({ message: '', type: '' });
-    }, 4000);
-  };
+  // Toast Context
+  const { showToast } = useToast();
 
   const fetchIdeas = useCallback(async () => {
     try {
@@ -77,10 +74,11 @@ const IdeasDashboard = () => {
     } catch (err) {
       console.error('Fetch Ideas Error:', err);
       setError(err.message || 'Failed to load ideas');
+      showToast(err.message || 'Failed to load ideas', 'error');
     } finally {
       setLoading(false);
     }
-  }, [search, category, priority, status, activeTag, sort]);
+  }, [search, category, priority, status, activeTag, sort, showToast]);
 
   useEffect(() => {
     fetchIdeas();
@@ -159,17 +157,17 @@ const IdeasDashboard = () => {
   };
 
   const completionRate = stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
+  const isFiltered = search || category !== 'All' || priority !== 'All' || status !== 'All' || activeTag;
 
   return (
     <div className="w-full space-y-8">
       {/* Toast Notification */}
       {toast.message && (
         <div
-          className={`fixed bottom-6 right-6 z-50 p-4 brutalist-card flex items-center gap-3 font-black text-xs uppercase shadow-[4px_4px_0_#050505] ${
-            toast.type === 'error'
+          className={`fixed bottom-6 right-6 z-50 p-4 brutalist-card flex items-center gap-3 font-black text-xs uppercase shadow-[4px_4px_0_#050505] ${toast.type === 'error'
               ? 'bg-[#FF5A4F] text-white'
               : 'bg-[#00A86B] text-white'
-          }`}
+            }`}
         >
           {toast.type === 'error' ? (
             <svg className="w-5 h-5 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -274,7 +272,7 @@ const IdeasDashboard = () => {
                 onClick={() => setSearch('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-black text-[#050505] uppercase hover:underline"
               >
-                Clear
+                &times;
               </button>
             )}
           </div>
@@ -284,11 +282,10 @@ const IdeasDashboard = () => {
             <div className="flex items-center bg-[#FAF8F2] p-1 border-3 border-[#050505] shrink-0">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-2 font-black text-xs uppercase transition-all ${
-                  viewMode === 'grid'
+                className={`p-2 font-black text-xs uppercase transition-all ${viewMode === 'grid'
                     ? 'bg-[#2878FF] text-white border-2 border-[#050505] shadow-[2px_2px_0_#050505]'
                     : 'text-[#050505] hover:bg-white'
-                }`}
+                  }`}
                 title="Grid View"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -297,11 +294,10 @@ const IdeasDashboard = () => {
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2 font-black text-xs uppercase transition-all ${
-                  viewMode === 'list'
+                className={`p-2 font-black text-xs uppercase transition-all ${viewMode === 'list'
                     ? 'bg-[#2878FF] text-white border-2 border-[#050505] shadow-[2px_2px_0_#050505]'
                     : 'text-[#050505] hover:bg-white'
-                }`}
+                  }`}
                 title="Compact List View"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -412,11 +408,10 @@ const IdeasDashboard = () => {
               <button
                 key={tag}
                 onClick={() => handleTagClick(tag)}
-                className={`px-2.5 py-1 text-xs font-black border-2 border-[#050505] transition-all uppercase cursor-pointer ${
-                  activeTag === tag
+                className={`px-2.5 py-1 text-xs font-black border-2 border-[#050505] transition-all uppercase cursor-pointer ${activeTag === tag
                     ? 'hidden'
                     : 'bg-white text-[#050505] hover:bg-[#FFD43B] shadow-[2px_2px_0_#050505]'
-                }`}
+                  }`}
               >
                 #{tag}
               </button>

@@ -1,8 +1,18 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import ConfirmationModal from './ConfirmationModal';
+import { useToast } from '../context/ToastContext';
 
 const Navbar = ({ activeTab, setActiveTab, dueCount = 0, onOpenRemindersModal }) => {
   const { user, isAuthenticated, logout } = useAuth();
+  const { showToast } = useToast();
+  const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+
+  const handleConfirmLogout = () => {
+    logout();
+    setIsLogoutModalOpen(false);
+    showToast('Logged out successfully.', 'info');
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-[#FAF8F2] border-b-4 border-[#050505] shadow-[0_4px_0_#050505] px-4 sm:px-6 py-3.5 transition-all">
@@ -75,31 +85,28 @@ const Navbar = ({ activeTab, setActiveTab, dueCount = 0, onOpenRemindersModal })
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setActiveTab && setActiveTab('landing')}
-                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${
-                  activeTab === 'landing'
+                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${activeTab === 'landing'
                     ? 'bg-[#FFD43B] text-[#050505] shadow-[3px_3px_0_#050505]'
                     : 'bg-white text-[#050505] hover:bg-[#FAF8F2] shadow-[2px_2px_0_#050505]'
-                }`}
+                  }`}
               >
                 Overview
               </button>
               <button
                 onClick={() => setActiveTab && setActiveTab('login')}
-                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${
-                  activeTab === 'login'
+                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${activeTab === 'login'
                     ? 'bg-[#2878FF] text-white shadow-[3px_3px_0_#050505]'
                     : 'bg-white text-[#050505] hover:bg-[#FAF8F2] shadow-[2px_2px_0_#050505]'
-                }`}
+                  }`}
               >
                 Sign In
               </button>
               <button
                 onClick={() => setActiveTab && setActiveTab('register')}
-                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${
-                  activeTab === 'register'
+                className={`px-3.5 py-1.5 text-xs font-black border-3 border-[#050505] transition-all cursor-pointer uppercase tracking-wider ${activeTab === 'register'
                     ? 'bg-[#00A86B] text-white shadow-[3px_3px_0_#050505]'
                     : 'bg-[#00A86B] text-white hover:bg-[#00935d] shadow-[3px_3px_0_#050505] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#050505]'
-                }`}
+                  }`}
               >
                 Get Started
               </button>

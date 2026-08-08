@@ -92,12 +92,12 @@
 **Goal:** Polish the application.
 
 ### Tasks
-- Responsive UI
-- Loading and empty states
-- Error handling
-- Toast notifications
-- Form validation
-- Confirmation dialogs
+- [x] Responsive UI
+- [x] Loading and empty states
+- [x] Error handling
+- [x] Toast notifications
+- [x] Form validation
+- [x] Confirmation dialogs
 
 **Deliverable**
 - Smooth and intuitive user experience.

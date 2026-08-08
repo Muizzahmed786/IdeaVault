@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
@@ -46,24 +48,26 @@ const MainContent = () => {
       )}
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
-        {isAuthenticated ? (
-          <IdeasDashboard />
-        ) : (
-          <div className="w-full">
-            {activeTab === 'landing' && (
-              <LandingPage
-                switchToRegister={() => setActiveTab('register')}
-                switchToLogin={() => setActiveTab('login')}
-              />
-            )}
-            {activeTab === 'login' && (
-              <Login switchToRegister={() => setActiveTab('register')} />
-            )}
-            {activeTab === 'register' && (
-              <Register switchToLogin={() => setActiveTab('login')} />
-            )}
-          </div>
-        )}
+        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
+          {isAuthenticated ? (
+            <IdeasDashboard />
+          ) : (
+            <div className="w-full">
+              {activeTab === 'landing' && (
+                <LandingPage
+                  switchToRegister={() => setActiveTab('register')}
+                  switchToLogin={() => setActiveTab('login')}
+                />
+              )}
+              {activeTab === 'login' && (
+                <Login switchToRegister={() => setActiveTab('register')} />
+              )}
+              {activeTab === 'register' && (
+                <Register switchToLogin={() => setActiveTab('login')} />
+              )}
+            </div>
+          )}
+        </main>
       </main>
     </div>
   );

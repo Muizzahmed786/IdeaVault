@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 const Register = ({ switchToLogin }) => {
   const [name, setName] = useState('');
@@ -10,32 +11,45 @@ const Register = ({ switchToLogin }) => {
   const [localError, setLocalError] = useState('');
 
   const { register, error, clearError } = useAuth();
+  const { showToast } = useToast();
+
+  const validateEmail = (val) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLocalError('');
     clearError();
 
-    if (!name || !email || !password || !confirmPassword) {
-      setLocalError('Please fill in all fields');
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      setLocalError('Please fill in all required fields.');
+      return;
+    }
+
+    if (!validateEmail(email.trim())) {
+      setLocalError('Please enter a valid email address.');
       return;
     }
 
     if (password.length < 6) {
-      setLocalError('Password must be at least 6 characters long');
+      setLocalError('Password must be at least 6 characters long.');
       return;
     }
 
     if (password !== confirmPassword) {
-      setLocalError('Passwords do not match');
+      setLocalError('Passwords do not match.');
       return;
     }
 
     try {
       setLoading(true);
-      await register(name, email, password);
+      await register(name.trim(), email.trim(), password);
+      showToast('Account created successfully! Welcome to IdeaVault.', 'success');
     } catch (err) {
-      setLocalError(err.message || 'Registration failed. Please try again.');
+      const msg = err.message || 'Registration failed. Please try again.';
+      setLocalError(msg);
+      showToast(msg, 'error');
     } finally {
       setLoading(false);
     }

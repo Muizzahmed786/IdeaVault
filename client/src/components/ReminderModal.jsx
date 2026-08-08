@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createReminderApi } from '../services/reminderService';
 
 const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
@@ -6,6 +6,24 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
   const [note, setNote] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isOpen) {
+      setRemindAt('');
+      setNote('');
+      setError('');
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen && !loading) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, loading, onClose]);
 
   if (!isOpen || !idea) return null;
 
@@ -18,6 +36,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
       .toISOString()
       .slice(0, 16);
     setRemindAt(localIso);
+    setError('');
   };
 
   const handleSubmit = async (e) => {
@@ -25,7 +44,18 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
     setError('');
 
     if (!remindAt) {
-      setError('Please select a reminder date and time');
+      setError('Please select a reminder date and time.');
+      return;
+    }
+
+    const selectedTime = new Date(remindAt).getTime();
+    if (isNaN(selectedTime)) {
+      setError('Please enter a valid date and time.');
+      return;
+    }
+
+    if (selectedTime <= Date.now()) {
+      setError('Reminder date & time must be in the future.');
       return;
     }
 
@@ -34,7 +64,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
       await createReminderApi({
         ideaId: idea._id,
         remindAt: new Date(remindAt).toISOString(),
-        note,
+        note: note.trim(),
       });
 
       onSuccess(`Reminder scheduled for "${idea.title}"!`);
@@ -70,6 +100,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 bg-white border-2 border-[#050505] shadow-[2px_2px_0_#050505] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none text-[#050505] font-black flex items-center justify-center transition-all cursor-pointer"
           >

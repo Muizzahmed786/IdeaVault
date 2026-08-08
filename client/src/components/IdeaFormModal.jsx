@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { createIdeaApi, updateIdeaApi } from '../services/ideaService';
 
 const CATEGORY_OPTIONS = ['General', 'Work', 'Personal', 'Side Project', 'Business', 'Tech'];
+const TITLE_MAX_LENGTH = 100;
+const DESC_MAX_LENGTH = 2000;
 
 const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
   const isEditing = Boolean(initialData);
@@ -15,6 +17,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
     status: 'Draft',
   });
 
+  const [fieldErrors, setFieldErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -38,27 +41,49 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
         status: 'Draft',
       });
     }
+    setFieldErrors({});
     setError('');
   }, [initialData, isOpen]);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isOpen && !loading) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, loading, onClose]);
+
   if (!isOpen) return null;
+
+  const validateField = (name, value) => {
+    let err = '';
+    if (name === 'title') {
+      if (!value.trim()) err = 'Title is required.';
+      else if (value.length > TITLE_MAX_LENGTH) err = `Title cannot exceed ${TITLE_MAX_LENGTH} characters.`;
+    } else if (name === 'description') {
+      if (!value.trim()) err = 'Description is required.';
+      else if (value.length > DESC_MAX_LENGTH) err = `Description cannot exceed ${DESC_MAX_LENGTH} characters.`;
+    }
+    setFieldErrors((prev) => ({ ...prev, [name]: err }));
+    return err;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    validateField(name, value);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
-    if (!formData.title.trim()) {
-      setError('Please provide a title for your idea');
-      return;
-    }
+    const titleErr = validateField('title', formData.title);
+    const descErr = validateField('description', formData.description);
 
-    if (!formData.description.trim()) {
-      setError('Please provide a description');
+    if (titleErr || descErr) {
       return;
     }
 
@@ -66,8 +91,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
       setLoading(true);
 
       const payload = {
-        title: formData.title,
-        description: formData.description,
+        title: formData.title.trim(),
+        description: formData.description.trim(),
         category: formData.category,
         tags: formData.tags,
         priority: formData.priority,
@@ -103,6 +128,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="w-8 h-8 bg-white border-2 border-[#050505] shadow-[2px_2px_0_#050505] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none text-[#050505] font-black flex items-center justify-center transition-all cursor-pointer"
           >
@@ -137,6 +163,9 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
               className="brutalist-input w-full px-3.5 py-2.5 text-sm"
               required
             />
+            {fieldErrors.title && (
+              <p className="mt-1 text-[11px] text-rose-400 font-medium">{fieldErrors.title}</p>
+            )}
           </div>
 
           {/* Category & Tags Row */}
@@ -188,6 +217,9 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
               className="brutalist-input w-full px-3.5 py-2.5 text-sm resize-none"
               required
             />
+            {fieldErrors.description && (
+              <p className="mt-1 text-[11px] text-rose-400 font-medium">{fieldErrors.description}</p>
+            )}
           </div>
 
           {/* Priority & Status Row */}

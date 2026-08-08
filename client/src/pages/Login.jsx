@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 const Login = ({ switchToRegister }) => {
   const [email, setEmail] = useState('');
@@ -8,22 +9,35 @@ const Login = ({ switchToRegister }) => {
   const [localError, setLocalError] = useState('');
 
   const { login, error, clearError } = useAuth();
+  const { showToast } = useToast();
+
+  const validateEmail = (val) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLocalError('');
     clearError();
 
-    if (!email || !password) {
-      setLocalError('Please fill in all fields');
+    if (!email.trim() || !password) {
+      setLocalError('Please fill in all required fields.');
+      return;
+    }
+
+    if (!validateEmail(email.trim())) {
+      setLocalError('Please enter a valid email address.');
       return;
     }
 
     try {
       setLoading(true);
-      await login(email, password);
+      await login(email.trim(), password);
+      showToast('Welcome back! Successfully logged in.', 'success');
     } catch (err) {
-      setLocalError(err.message || 'Failed to sign in. Please check your credentials.');
+      const msg = err.message || 'Failed to sign in. Please check your credentials.';
+      setLocalError(msg);
+      showToast(msg, 'error');
     } finally {
       setLoading(false);
     }
