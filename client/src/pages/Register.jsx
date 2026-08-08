@@ -57,7 +57,7 @@ const Register = ({ switchToLogin }) => {
 
   return (
     <div className="w-full max-w-md mx-auto py-4">
-      <div className="brutalist-card-lg p-8 bg-white relative overflow-hidden">
+      <div className="brutalist-card-lg brutalist-card-white p-8 relative overflow-hidden">
         {/* Header Strip */}
         <div className="bg-[#2878FF] border-b-3 border-[#050505] -mx-8 -mt-8 p-5 mb-6 text-center text-white">
           <h2 className="text-2xl font-black uppercase tracking-tight">Create Account</h2>
@@ -75,7 +75,7 @@ const Register = ({ switchToLogin }) => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1.5">
               Full Name
             </label>
             <input
@@ -89,7 +89,7 @@ const Register = ({ switchToLogin }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1.5">
               Email Address
             </label>
             <input
@@ -103,7 +103,7 @@ const Register = ({ switchToLogin }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1.5">
               Password
             </label>
             <input
@@ -117,7 +117,7 @@ const Register = ({ switchToLogin }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1.5">
               Confirm Password
             </label>
             <input
@@ -147,7 +147,7 @@ const Register = ({ switchToLogin }) => {
         </form>
 
         <div className="mt-6 text-center pt-5 border-t-3 border-[#050505]">
-          <p className="text-xs font-bold text-[#050505]/80">
+          <p className="text-xs font-bold text-[#050505]/80 dark:text-[#F3F4F6]/80">
             Already have an account?{' '}
             <button
               type="button"

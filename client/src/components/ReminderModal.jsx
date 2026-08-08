@@ -78,7 +78,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/70">
-      <div className="brutalist-card-lg w-full max-w-lg bg-white relative overflow-hidden">
+      <div className="brutalist-card-lg brutalist-card-white w-full max-w-lg relative overflow-hidden">
         {/* Header Strip */}
         <div className="bg-[#FFD43B] border-b-3 border-[#050505] p-5 flex items-center justify-between text-[#050505]">
           <div className="flex items-center gap-3">
@@ -123,7 +123,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
 
           {/* Quick Presets */}
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-2">
               Quick Presets
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -153,7 +153,7 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
 
           {/* Custom Date Time */}
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
               Date & Time <span className="text-[#FF5A4F]">*</span>
             </label>
             <input
@@ -167,8 +167,8 @@ const ReminderModal = ({ isOpen, onClose, idea, onSuccess }) => {
 
           {/* Optional Note */}
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
-              Reminder Note <span className="text-[#050505]/60 font-semibold">(Optional)</span>
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
+              Reminder Note <span className="text-[#050505]/60 dark:text-[#F3F4F6]/60 font-semibold">(Optional)</span>
             </label>
             <textarea
               rows={3}

@@ -65,7 +65,7 @@ const RemindersListModal = ({ isOpen, onClose, onRefreshCount }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/70">
-      <div className="brutalist-card-lg w-full max-w-2xl bg-white relative overflow-hidden">
+      <div className="brutalist-card-lg brutalist-card-white w-full max-w-2xl relative overflow-hidden">
         {/* Modal Header */}
         <div className="bg-[#FFD43B] border-b-3 border-[#050505] p-5 flex items-center justify-between text-[#050505]">
           <div className="flex items-center gap-3">
@@ -96,7 +96,7 @@ const RemindersListModal = ({ isOpen, onClose, onRefreshCount }) => {
         </div>
 
         {/* Filter Bar */}
-        <div className="px-6 py-3 bg-[#FAF8F2] border-b-3 border-[#050505] flex items-center gap-2 overflow-x-auto text-xs">
+        <div className="px-6 py-3 bg-[#FAF8F2] dark:bg-[#1F2436] border-b-3 border-[#050505] flex items-center gap-2 overflow-x-auto text-xs">
           {['All', 'Pending', 'Triggered', 'Snoozed', 'Completed'].map((st) => (
             <button
               key={st}
@@ -104,7 +104,7 @@ const RemindersListModal = ({ isOpen, onClose, onRefreshCount }) => {
               className={`px-3 py-1.5 font-black border-2 border-[#050505] transition-all cursor-pointer uppercase whitespace-nowrap ${
                 filterStatus === st
                   ? 'bg-[#2878FF] text-white shadow-[2px_2px_0_#050505]'
-                  : 'bg-white text-[#050505] hover:bg-[#FFD43B]'
+                  : 'bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6] hover:bg-[#FFD43B] dark:hover:bg-[#FFD43B] dark:hover:text-[#050505]'
               }`}
             >
               {st}
@@ -117,20 +117,20 @@ const RemindersListModal = ({ isOpen, onClose, onRefreshCount }) => {
           {loading ? (
             <div className="py-12 flex flex-col items-center justify-center gap-3">
               <div className="w-8 h-8 border-4 border-[#050505] border-t-[#00A86B] rounded-full animate-spin"></div>
-              <p className="text-xs font-black text-[#050505] uppercase">Loading reminders...</p>
+              <p className="text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase">Loading reminders...</p>
             </div>
           ) : error ? (
             <p className="text-xs font-black text-[#FF5A4F] text-center py-6">{error}</p>
           ) : reminders.length === 0 ? (
-            <div className="text-center py-12 text-[#050505] space-y-2 brutalist-card p-6 bg-[#FAF8F2]">
+            <div className="text-center py-12 space-y-2 brutalist-card brutalist-card-offwhite p-6">
               <p className="text-sm font-black uppercase">No reminders found</p>
-              <p className="text-xs font-bold text-[#050505]/70">You have no reminders matching this filter.</p>
+              <p className="text-xs font-bold opacity-75">You have no reminders matching this filter.</p>
             </div>
           ) : (
             reminders.map((rem) => (
               <div
                 key={rem._id}
-                className="brutalist-card p-4 bg-[#FAF8F2] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="brutalist-card brutalist-card-offwhite p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">

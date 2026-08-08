@@ -116,7 +116,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/70">
-      <div className="brutalist-card-lg w-full max-w-xl bg-white relative overflow-hidden">
+      <div className="brutalist-card-lg brutalist-card-white w-full max-w-xl relative overflow-hidden">
         {/* Header Strip */}
         <div className="bg-[#FFD43B] border-b-3 border-[#050505] p-5 flex items-center justify-between text-[#050505]">
           <div>
@@ -151,7 +151,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
           {/* Title */}
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
               Title <span className="text-[#FF5A4F]">*</span>
             </label>
             <input
@@ -171,7 +171,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
           {/* Category & Tags Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
                 Category
               </label>
               <select
@@ -181,7 +181,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
                 className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
                 {CATEGORY_OPTIONS.map((cat) => (
-                  <option key={cat} value={cat} className="bg-white text-[#050505] font-black">
+                  <option key={cat} value={cat} className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6] font-black">
                     {cat}
                   </option>
                 ))}
@@ -189,8 +189,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
-                Tags <span className="text-[#050505]/60 font-semibold">(comma separated)</span>
+              <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
+                Tags <span className="text-[#050505]/60 dark:text-[#F3F4F6]/60 font-semibold">(comma separated)</span>
               </label>
               <input
                 type="text"
@@ -205,7 +205,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
               Description <span className="text-[#FF5A4F]">*</span>
             </label>
             <textarea
@@ -225,7 +225,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
           {/* Priority & Status Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
                 Priority
               </label>
               <select
@@ -234,14 +234,14 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
                 onChange={handleChange}
                 className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
-                <option value="Low" className="bg-white text-[#050505]">Low</option>
-                <option value="Medium" className="bg-white text-[#050505]">Medium</option>
-                <option value="High" className="bg-white text-[#050505]">High</option>
+                <option value="Low" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">Low</option>
+                <option value="Medium" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">Medium</option>
+                <option value="High" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">High</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-1">
                 Status
               </label>
               <select
@@ -250,10 +250,10 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
                 onChange={handleChange}
                 className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
-                <option value="Draft" className="bg-white text-[#050505]">Draft</option>
-                <option value="In Progress" className="bg-white text-[#050505]">In Progress</option>
-                <option value="Completed" className="bg-white text-[#050505]">Completed</option>
-                <option value="Archived" className="bg-white text-[#050505]">Archived</option>
+                <option value="Draft" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">Draft</option>
+                <option value="In Progress" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">In Progress</option>
+                <option value="Completed" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">Completed</option>
+                <option value="Archived" className="bg-white dark:bg-[#161925] text-[#050505] dark:text-[#F3F4F6]">Archived</option>
               </select>
             </div>
           </div>

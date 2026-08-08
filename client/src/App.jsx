@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import LandingPage from './pages/LandingPage';
@@ -16,12 +17,24 @@ const MainContent = () => {
   const [dueCount, setDueCount] = useState(0);
   const [isRemindersModalOpen, setIsRemindersModalOpen] = useState(false);
 
+  useEffect(() => {
+    if (isAuthenticated) {
+      if (['landing', 'login', 'register'].includes(activeTab)) {
+        setActiveTab('overview');
+      }
+    } else {
+      if (['overview', 'ideas', 'create', 'analytics', 'settings'].includes(activeTab)) {
+        setActiveTab('landing');
+      }
+    }
+  }, [isAuthenticated]);
+
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-4">
         <div className="brutalist-card p-6 flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-[#050505] border-t-[#00A86B] rounded-full animate-spin"></div>
-          <p className="text-xs font-black text-[#050505] uppercase tracking-wider">Verifying Session...</p>
+          <p className="text-xs font-black uppercase tracking-wider">Verifying Session...</p>
         </div>
       </div>
     );
@@ -49,7 +62,7 @@ const MainContent = () => {
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
         {isAuthenticated ? (
-          <IdeasDashboard />
+          <IdeasDashboard activeTab={activeTab} setActiveTab={setActiveTab} />
         ) : (
           <div className="w-full">
             {activeTab === 'landing' && (
@@ -74,13 +87,15 @@ const MainContent = () => {
 const App = () => {
   return (
     <ErrorBoundary>
-      <AuthProvider>
-        <ToastProvider>
-          <div className="relative min-h-screen brutalist-grid-bg text-[#050505] selection:bg-[#FFD43B] selection:text-[#050505]">
-            <MainContent />
-          </div>
-        </ToastProvider>
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <div className="relative min-h-screen brutalist-grid-bg selection:bg-[#FFD43B] selection:text-[#050505]">
+              <MainContent />
+            </div>
+          </ToastProvider>
+        </AuthProvider>
+      </ThemeProvider>
     </ErrorBoundary>
   );
 };

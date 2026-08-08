@@ -45,7 +45,7 @@ const Login = ({ switchToRegister }) => {
 
   return (
     <div className="w-full max-w-md mx-auto py-4">
-      <div className="brutalist-card-lg p-8 bg-white relative overflow-hidden">
+      <div className="brutalist-card-lg brutalist-card-white p-8 relative overflow-hidden">
         {/* Header Strip */}
         <div className="bg-[#FFD43B] border-b-3 border-[#050505] -mx-8 -mt-8 p-5 mb-6 text-center">
           <h2 className="text-2xl font-black text-[#050505] uppercase tracking-tight">Welcome Back</h2>
@@ -63,7 +63,7 @@ const Login = ({ switchToRegister }) => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-2">
               Email Address
             </label>
             <input
@@ -77,7 +77,7 @@ const Login = ({ switchToRegister }) => {
           </div>
 
           <div>
-            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-2">
+            <label className="block text-xs font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-wider mb-2">
               Password
             </label>
             <input
@@ -107,7 +107,7 @@ const Login = ({ switchToRegister }) => {
         </form>
 
         <div className="mt-8 text-center pt-5 border-t-3 border-[#050505]">
-          <p className="text-xs font-bold text-[#050505]/80">
+          <p className="text-xs font-bold text-[#050505]/80 dark:text-[#F3F4F6]/80">
             Don't have an account?{' '}
             <button
               type="button"

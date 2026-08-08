@@ -1,7 +1,10 @@
 import React from 'react';
 import ParticleText from '../text_animations/ParticalText';
+import { useTheme } from '../context/ThemeContext';
 
 const LandingPage = ({ switchToRegister, switchToLogin }) => {
+  const { isDark } = useTheme();
+
   return (
     <div className="w-full max-w-6xl mx-auto space-y-20 py-6">
       {/* Hero Section */}
@@ -16,24 +19,24 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
         <div className="w-full h-36 sm:h-48 flex items-center justify-center -my-2 relative z-10">
           <ParticleText
             text="IdeaVault"
-            color="#000000"
-            highlightColor="#1e3a8a"
+            color={isDark ? "#FFFFFF" : "#000000"}
+            highlightColor={isDark ? "#818cf8" : "#1e3a8a"}
             fontSize="clamp(3.5rem, 9vw, 6.5rem)"
             fontWeight={900}
-            particleSize={3}
-            density={3}
+            particleSize={2.5}
+            density={4}
             scatter={160}
             glow={false}
           />
         </div>
 
         {/* Main Headline */}
-        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#050505] max-w-4xl mx-auto leading-tight sm:leading-tight uppercase">
-          Capture, Refine & <span className="bg-[#FFD43B] px-3 py-1 border-3 border-[#050505] inline-block shadow-[4px_4px_0_#050505] rotate-[-1deg]">Elevate Ideas</span> Before They Fade
+        <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#050505] dark:text-[#F3F4F6] max-w-4xl mx-auto leading-tight sm:leading-tight uppercase">
+          Capture, Refine & <span className="bg-[#FFD43B] text-[#050505] px-3 py-1 border-3 border-[#050505] inline-block shadow-[4px_4px_0_#050505] rotate-[-1deg]">Elevate Ideas</span> Before They Fade
         </h1>
 
         {/* Subtitle / Overview */}
-        <p className="text-[#050505]/80 font-bold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[#050505]/80 dark:text-[#F3F4F6]/80 font-bold text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
           IdeaVault is your personal innovation studio—designed to effortlessly store, organize, prioritize, and schedule smart reminders so your best thoughts become real achievements.
         </p>
 
@@ -51,7 +54,7 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
 
           <button
             onClick={switchToLogin}
-            className="w-full sm:w-auto px-8 py-4 brutalist-btn brutalist-btn-white text-[#050505] font-black text-base shadow-[5px_5px_0_#050505] flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
+            className="w-full sm:w-auto px-8 py-4 brutalist-btn brutalist-btn-white font-black text-base shadow-[5px_5px_0_#050505] flex items-center justify-center gap-2 cursor-pointer uppercase tracking-wider"
           >
             <span>Sign In to Your Vault</span>
           </button>
@@ -61,7 +64,7 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
         <div className="pt-8">
           <div className="brutalist-card-lg brutalist-card-white p-6 sm:p-8 text-left max-w-4xl mx-auto relative overflow-hidden">
             {/* Header bar mock */}
-            <div className="flex items-center justify-between pb-4 border-b-3 border-[#050505] mb-6 bg-[#FFD43B] -mx-6 -mt-6 p-4">
+            <div className="flex items-center justify-between pb-4 border-b-3 border-[#050505] mb-6 bg-[#FFD43B] text-[#050505] -mx-6 -mt-6 p-4">
               <div className="flex items-center gap-2">
                 <div className="w-3.5 h-3.5 border-2 border-[#050505] bg-[#FF5A4F]"></div>
                 <div className="w-3.5 h-3.5 border-2 border-[#050505] bg-[#FFD43B]"></div>
@@ -76,26 +79,26 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
               <div className="brutalist-card brutalist-card-offwhite p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="brutalist-badge brutalist-badge-red">High Priority</span>
-                  <span className="text-[10px] font-black text-[#050505]/70 uppercase">In Progress</span>
+                  <span className="text-[10px] font-black uppercase">In Progress</span>
                 </div>
-                <h4 className="text-sm font-black text-[#050505]">AI Code Reviewer Plugin</h4>
-                <p className="text-xs font-semibold text-[#050505]/70 line-clamp-2">An automated agentic workflow for auditing repository pull requests...</p>
+                <h4 className="text-sm font-black">AI Code Reviewer Plugin</h4>
+                <p className="text-xs font-semibold opacity-75 line-clamp-2">An automated agentic workflow for auditing repository pull requests...</p>
                 <div className="flex gap-1.5 pt-1">
                   <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-[#FFD43B] text-[#050505]">#ai</span>
-                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white text-[#050505]">#devtools</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white dark:bg-[#1F2436] text-[#050505] dark:text-[#F3F4F6]">#devtools</span>
                 </div>
               </div>
 
               <div className="brutalist-card brutalist-card-offwhite p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="brutalist-badge brutalist-badge-yellow">Medium Priority</span>
-                  <span className="text-[10px] font-black text-[#050505]/70 uppercase">Draft</span>
+                  <span className="text-[10px] font-black uppercase">Draft</span>
                 </div>
-                <h4 className="text-sm font-black text-[#050505]">Smart Voice Memo Summarizer</h4>
-                <p className="text-xs font-semibold text-[#050505]/70 line-clamp-2">Transcribe quick voice recordings into structured markdown notes...</p>
+                <h4 className="text-sm font-black">Smart Voice Memo Summarizer</h4>
+                <p className="text-xs font-semibold opacity-75 line-clamp-2">Transcribe quick voice recordings into structured markdown notes...</p>
                 <div className="flex gap-1.5 pt-1">
                   <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-[#2878FF] text-white">#audio</span>
-                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white text-[#050505]">#productivity</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white dark:bg-[#1F2436] text-[#050505] dark:text-[#F3F4F6]">#productivity</span>
                 </div>
               </div>
 
@@ -106,11 +109,11 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
                     <span className="w-2 h-2 bg-[#00A86B]"></span> Due Soon
                   </span>
                 </div>
-                <h4 className="text-sm font-bold text-[#050505]">Personal SaaS Metrics Dashboard</h4>
-                <p className="text-xs font-semibold text-[#050505]/70 line-clamp-2">Track MRR, subscriber churn, and active users in real-time...</p>
+                <h4 className="text-sm font-bold">Personal SaaS Metrics Dashboard</h4>
+                <p className="text-xs font-semibold opacity-75 line-clamp-2">Track MRR, subscriber churn, and active users in real-time...</p>
                 <div className="flex gap-1.5 pt-1">
                   <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-[#00A86B] text-white">#saas</span>
-                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white text-[#050505]">#analytics</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 border-2 border-[#050505] bg-white dark:bg-[#1F2436] text-[#050505] dark:text-[#F3F4F6]">#analytics</span>
                 </div>
               </div>
             </div>
@@ -122,8 +125,8 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
       <section className="space-y-10">
         <div className="text-center space-y-2">
           <span className="brutalist-badge brutalist-badge-yellow">Simple 3-Step Workflow</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#050505] uppercase tracking-tight">How IdeaVault Works</h2>
-          <p className="text-[#050505]/80 font-bold text-sm max-w-xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-tight">How IdeaVault Works</h2>
+          <p className="text-[#050505]/80 dark:text-[#F3F4F6]/80 font-bold text-sm max-w-xl mx-auto">
             From spark of inspiration to full execution—IdeaVault simplifies your creative pipeline.
           </p>
         </div>
@@ -134,8 +137,8 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
             <div className="w-12 h-12 bg-[#FFD43B] border-3 border-[#050505] shadow-[3px_3px_0_#050505] text-[#050505] font-black text-xl flex items-center justify-center">
               01
             </div>
-            <h3 className="text-xl font-black text-[#050505] uppercase">Instant Idea Capture</h3>
-            <p className="text-[#050505]/80 text-sm font-semibold leading-relaxed">
+            <h3 className="text-xl font-black uppercase">Instant Idea Capture</h3>
+            <p className="text-sm font-semibold opacity-80 leading-relaxed">
               Quickly record thoughts, tag them by topic or domain, assign priority levels, and set status states before inspiration dissipates.
             </p>
           </div>
@@ -145,8 +148,8 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
             <div className="w-12 h-12 bg-[#2878FF] border-3 border-[#050505] shadow-[3px_3px_0_#050505] text-white font-black text-xl flex items-center justify-center">
               02
             </div>
-            <h3 className="text-xl font-black text-[#050505] uppercase">Organize & Prioritize</h3>
-            <p className="text-[#050505]/80 text-sm font-semibold leading-relaxed">
+            <h3 className="text-xl font-black uppercase">Organize & Prioritize</h3>
+            <p className="text-sm font-semibold opacity-80 leading-relaxed">
               Filter through your vault with real-time tag search, priority filters, and status sorting to focus on the ideas with highest impact.
             </p>
           </div>
@@ -156,8 +159,8 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
             <div className="w-12 h-12 bg-[#00A86B] border-3 border-[#050505] shadow-[3px_3px_0_#050505] text-white font-black text-xl flex items-center justify-center">
               03
             </div>
-            <h3 className="text-xl font-black text-[#050505] uppercase">Schedule & Revisit</h3>
-            <p className="text-[#050505]/80 text-sm font-semibold leading-relaxed">
+            <h3 className="text-xl font-black uppercase">Schedule & Revisit</h3>
+            <p className="text-sm font-semibold opacity-80 leading-relaxed">
               Never let ideas collect dust. Set custom reminder notifications to re-engage with saved concepts when you're ready to build.
             </p>
           </div>
@@ -168,8 +171,8 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
       <section className="space-y-10">
         <div className="text-center space-y-2">
           <span className="brutalist-badge brutalist-badge-green">Unlock Productivity</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#050505] uppercase tracking-tight">Why Creators Choose IdeaVault</h2>
-          <p className="text-[#050505]/80 font-bold text-sm max-w-xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#050505] dark:text-[#F3F4F6] uppercase tracking-tight">Why Creators Choose IdeaVault</h2>
+          <p className="text-[#050505]/80 dark:text-[#F3F4F6]/80 font-bold text-sm max-w-xl mx-auto">
             Everything you need to turn raw inspiration into organized action.
           </p>
         </div>
@@ -202,7 +205,7 @@ const LandingPage = ({ switchToRegister, switchToLogin }) => {
           <div className="brutalist-card brutalist-card-red p-6 space-y-3">
             <div className="w-10 h-10 bg-[#050505] border-2 border-white shadow-[2px_2px_0_#ffffff] flex items-center justify-center text-white">
               <svg className="w-6 h-6 stroke-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M7 7h.01M7 11h.01M7 15h.01M11 7h.01M11 11h.01M11 15h.01M15 7h.01M15 11h.01M15 15h.01" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M7 7h.01M7 11h.01M7 15h.01M11 7h.01M11 11h.01M15 7h.01M15 11h.01M15 15h.01" />
               </svg>
             </div>
             <h4 className="font-black text-white text-base uppercase">Flexible Tagging</h4>

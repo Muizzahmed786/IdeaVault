@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
@@ -12,6 +13,12 @@
     --nb-purple: #9333EA;
   }
 
+  :root.dark {
+    --nb-bg: #0D0F17;
+    --nb-card: #161925;
+    --nb-text: #F3F4F6;
+  }
+
   body {
     background-color: #F7F4EA;
     color: #050505;
@@ -19,6 +26,13 @@
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body,
+  body.dark {
+    background-color: #0D0F17;
+    color: #F3F4F6;
   }
 }
 
@@ -26,6 +40,13 @@
 .brutalist-grid-bg {
   background-color: #F7F4EA;
   background-image: radial-gradient(#050505 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .brutalist-grid-bg,
+.brutalist-grid-bg.dark {
+  background-color: #0D0F17;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -48,6 +69,11 @@
 .brutalist-card-white {
   background-color: #FFFFFF;
   color: #050505;
+}
+.dark .brutalist-card-white,
+.dark.brutalist-card-white {
+  background-color: #161925;
+  color: #F3F4F6;
 }
 
 .brutalist-card-yellow {
@@ -73,6 +99,11 @@
 .brutalist-card-offwhite {
   background-color: #FAF8F2;
   color: #050505;
+}
+.dark .brutalist-card-offwhite,
+.dark.brutalist-card-offwhite {
+  background-color: #1F2436;
+  color: #F3F4F6;
 }
 
 /* Button Primitives with Tactile Press Effect */
@@ -138,6 +169,13 @@
 .brutalist-btn-white:hover {
   background-color: #F7F4EA;
 }
+.dark .brutalist-btn-white {
+  background-color: #1F2436;
+  color: #F3F4F6;
+}
+.dark .brutalist-btn-white:hover {
+  background-color: #282F45;
+}
 
 .brutalist-btn-black {
   background-color: #050505;
@@ -157,11 +195,18 @@
   outline: none;
   transition: all 0.15s ease;
 }
+.dark .brutalist-input {
+  background-color: #1F2436;
+  color: #F3F4F6;
+}
 
 .brutalist-input:focus {
   background-color: #FFFFFF;
   box-shadow: 3px 3px 0px #050505;
   border-color: #050505;
+}
+.dark .brutalist-input:focus {
+  background-color: #161925;
 }
 
 /* Badge Primitives */
@@ -200,6 +245,16 @@
   background-color: #FFFFFF;
   color: #050505;
 }
+.dark .brutalist-badge-white {
+  background-color: #1F2436;
+  color: #F3F4F6;
+}
+
+/* Dark mode specific navbar / layout overrides */
+.dark header {
+  background-color: #161925 !important;
+  color: #F3F4F6;
+}
 
 /* Custom Scrollbar for Neo-Brutalist Aesthetic */
 ::-webkit-scrollbar {
@@ -208,6 +263,10 @@
 }
 ::-webkit-scrollbar-track {
   background: #F7F4EA;
+  border-left: 2px solid #050505;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0D0F17;
   border-left: 2px solid #050505;
 }
 ::-webkit-scrollbar-thumb {
@@ -241,4 +300,3 @@
     width: 0%;
   }
 }
-

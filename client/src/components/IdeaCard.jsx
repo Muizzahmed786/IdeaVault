@@ -90,7 +90,7 @@ const IdeaCard = ({
 
   if (viewMode === 'list') {
     return (
-      <div className="brutalist-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white relative group">
+      <div className="brutalist-card brutalist-card-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative group">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span className="brutalist-badge brutalist-badge-yellow">
@@ -109,8 +109,8 @@ const IdeaCard = ({
               </button>
 
               {showStatusDropdown && (
-                <div className="absolute left-0 mt-1 z-30 w-40 bg-white border-3 border-[#050505] shadow-[4px_4px_0_#050505] py-1">
-                  <div className="px-3 py-1 text-[10px] uppercase font-black tracking-wider text-[#050505]/60 border-b-2 border-[#050505]">
+                <div className="absolute left-0 mt-1 z-30 w-40 bg-white dark:bg-[#161925] border-3 border-[#050505] shadow-[4px_4px_0_#050505] py-1">
+                  <div className="px-3 py-1 text-[10px] uppercase font-black tracking-wider text-[#050505]/60 dark:text-[#F3F4F6]/60 border-b-2 border-[#050505]">
                     Change Status
                   </div>
                   {STATUS_OPTIONS.map((st) => (
@@ -120,7 +120,7 @@ const IdeaCard = ({
                       className={`w-full text-left px-3 py-1.5 text-xs font-black transition-colors flex items-center justify-between uppercase ${
                         idea.status === st
                           ? 'text-[#050505] bg-[#FFD43B]'
-                          : 'text-[#050505] hover:bg-[#FAF8F2]'
+                          : 'text-[#050505] dark:text-[#F3F4F6] hover:bg-[#FAF8F2] dark:hover:bg-[#1F2436]'
                       }`}
                     >
                       <span>{st}</span>
@@ -136,11 +136,11 @@ const IdeaCard = ({
             </div>
           </div>
 
-          <h3 className="text-base font-black text-[#050505] truncate uppercase mt-1">
+          <h3 className="text-base font-black text-[#050505] dark:text-[#F3F4F6] truncate uppercase mt-1">
             {idea.title}
           </h3>
 
-          <p className="text-xs font-semibold text-[#050505]/70 line-clamp-1 mt-0.5">
+          <p className="text-xs font-semibold text-[#050505]/70 dark:text-[#F3F4F6]/75 line-clamp-1 mt-0.5">
             {idea.description}
           </p>
 
@@ -150,7 +150,7 @@ const IdeaCard = ({
                 <button
                   key={idx}
                   onClick={() => onTagClick && onTagClick(tag)}
-                  className="text-[10px] font-black text-[#050505] bg-[#FAF8F2] hover:bg-[#FFD43B] px-2 py-0.5 border-2 border-[#050505] shadow-[1px_1px_0_#050505] transition-colors cursor-pointer"
+                  className="text-[10px] font-black text-[#050505] dark:text-[#F3F4F6] bg-[#FAF8F2] dark:bg-[#1F2436] hover:bg-[#FFD43B] dark:hover:bg-[#FFD43B] dark:hover:text-[#050505] px-2 py-0.5 border-2 border-[#050505] shadow-[1px_1px_0_#050505] transition-colors cursor-pointer"
                 >
                   #{tag}
                 </button>
@@ -159,7 +159,7 @@ const IdeaCard = ({
           )}
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 border-t-2 sm:border-t-0 pt-2 sm:pt-0 border-[#050505] text-xs font-extrabold text-[#050505]">
+        <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0 border-t-2 sm:border-t-0 pt-2 sm:pt-0 border-[#050505] text-xs font-extrabold text-[#050505] dark:text-[#F3F4F6]">
           <span className="whitespace-nowrap font-mono">{formattedDate}</span>
           <div className="flex items-center gap-1.5">
             <button
@@ -211,7 +211,7 @@ const IdeaCard = ({
   }
 
   return (
-    <div className="brutalist-card p-5 bg-white flex flex-col justify-between hover:translate-x-0.5 hover:translate-y-0.5 transition-all relative group">
+    <div className="brutalist-card brutalist-card-white p-5 flex flex-col justify-between hover:translate-x-0.5 hover:translate-y-0.5 transition-all relative group">
       <div>
         {/* Header: Category & Badges */}
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -232,8 +232,8 @@ const IdeaCard = ({
               </button>
 
               {showStatusDropdown && (
-                <div className="absolute right-0 mt-1 z-30 w-40 bg-white border-3 border-[#050505] shadow-[4px_4px_0_#050505] py-1">
-                  <div className="px-3 py-1 text-[10px] uppercase font-black tracking-wider text-[#050505]/60 border-b-2 border-[#050505]">
+                <div className="absolute right-0 mt-1 z-30 w-40 bg-white dark:bg-[#161925] border-3 border-[#050505] shadow-[4px_4px_0_#050505] py-1">
+                  <div className="px-3 py-1 text-[10px] uppercase font-black tracking-wider text-[#050505]/60 dark:text-[#F3F4F6]/60 border-b-2 border-[#050505]">
                     Change Status
                   </div>
                   {STATUS_OPTIONS.map((st) => (
@@ -243,7 +243,7 @@ const IdeaCard = ({
                       className={`w-full text-left px-3 py-1.5 text-xs font-black transition-colors flex items-center justify-between uppercase ${
                         idea.status === st
                           ? 'text-[#050505] bg-[#FFD43B]'
-                          : 'text-[#050505] hover:bg-[#FAF8F2]'
+                          : 'text-[#050505] dark:text-[#F3F4F6] hover:bg-[#FAF8F2] dark:hover:bg-[#1F2436]'
                       }`}
                     >
                       <span>{st}</span>
@@ -261,12 +261,12 @@ const IdeaCard = ({
         </div>
 
         {/* Title */}
-        <h3 className="text-lg font-black text-[#050505] line-clamp-2 mb-2 uppercase">
+        <h3 className="text-lg font-black text-[#050505] dark:text-[#F3F4F6] line-clamp-2 mb-2 uppercase">
           {idea.title}
         </h3>
 
         {/* Description */}
-        <p className="text-xs font-semibold text-[#050505]/75 line-clamp-4 leading-relaxed mb-4 whitespace-pre-line">
+        <p className="text-xs font-semibold text-[#050505]/75 dark:text-[#F3F4F6]/75 line-clamp-4 leading-relaxed mb-4 whitespace-pre-line">
           {idea.description}
         </p>
       </div>
@@ -279,7 +279,7 @@ const IdeaCard = ({
               <button
                 key={idx}
                 onClick={() => onTagClick && onTagClick(tag)}
-                className="text-[10px] font-black text-[#050505] bg-[#FAF8F2] hover:bg-[#FFD43B] px-2 py-0.5 border-2 border-[#050505] shadow-[1px_1px_0_#050505] transition-colors cursor-pointer"
+                className="text-[10px] font-black text-[#050505] dark:text-[#F3F4F6] bg-[#FAF8F2] dark:bg-[#1F2436] hover:bg-[#FFD43B] dark:hover:bg-[#FFD43B] dark:hover:text-[#050505] px-2 py-0.5 border-2 border-[#050505] shadow-[1px_1px_0_#050505] transition-colors cursor-pointer"
               >
                 #{tag}
               </button>
@@ -288,7 +288,7 @@ const IdeaCard = ({
         )}
 
         {/* Footer: Date & Actions */}
-        <div className="flex items-center justify-between pt-3 border-t-2 border-[#050505] text-xs font-extrabold text-[#050505]">
+        <div className="flex items-center justify-between pt-3 border-t-2 border-[#050505] text-xs font-extrabold text-[#050505] dark:text-[#F3F4F6]">
           <span className="font-mono text-[11px]">{formattedDate}</span>
           <div className="flex items-center gap-1.5">
             <button
