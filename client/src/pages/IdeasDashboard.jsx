@@ -161,27 +161,6 @@ const IdeasDashboard = () => {
 
   return (
     <div className="w-full space-y-8">
-      {/* Toast Notification */}
-      {toast.message && (
-        <div
-          className={`fixed bottom-6 right-6 z-50 p-4 brutalist-card flex items-center gap-3 font-black text-xs uppercase shadow-[4px_4px_0_#050505] ${toast.type === 'error'
-              ? 'bg-[#FF5A4F] text-white'
-              : 'bg-[#00A86B] text-white'
-            }`}
-        >
-          {toast.type === 'error' ? (
-            <svg className="w-5 h-5 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          ) : (
-            <svg className="w-5 h-5 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
-            </svg>
-          )}
-          <span>{toast.message}</span>
-        </div>
-      )}
-
       {/* Dashboard Stats Overview Header */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Total Ideas */}

@@ -48,26 +48,24 @@ const MainContent = () => {
       )}
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
-        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col">
-          {isAuthenticated ? (
-            <IdeasDashboard />
-          ) : (
-            <div className="w-full">
-              {activeTab === 'landing' && (
-                <LandingPage
-                  switchToRegister={() => setActiveTab('register')}
-                  switchToLogin={() => setActiveTab('login')}
-                />
-              )}
-              {activeTab === 'login' && (
-                <Login switchToRegister={() => setActiveTab('register')} />
-              )}
-              {activeTab === 'register' && (
-                <Register switchToLogin={() => setActiveTab('login')} />
-              )}
-            </div>
-          )}
-        </main>
+        {isAuthenticated ? (
+          <IdeasDashboard />
+        ) : (
+          <div className="w-full">
+            {activeTab === 'landing' && (
+              <LandingPage
+                switchToRegister={() => setActiveTab('register')}
+                switchToLogin={() => setActiveTab('login')}
+              />
+            )}
+            {activeTab === 'login' && (
+              <Login switchToRegister={() => setActiveTab('register')} />
+            )}
+            {activeTab === 'register' && (
+              <Register switchToLogin={() => setActiveTab('login')} />
+            )}
+          </div>
+        )}
       </main>
     </div>
   );
@@ -75,11 +73,15 @@ const MainContent = () => {
 
 const App = () => {
   return (
-    <AuthProvider>
-      <div className="relative min-h-screen brutalist-grid-bg text-[#050505] selection:bg-[#FFD43B] selection:text-[#050505]">
-        <MainContent />
-      </div>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <ToastProvider>
+          <div className="relative min-h-screen brutalist-grid-bg text-[#050505] selection:bg-[#FFD43B] selection:text-[#050505]">
+            <MainContent />
+          </div>
+        </ToastProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 };
 
