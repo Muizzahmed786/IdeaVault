@@ -2,16 +2,19 @@
 
 @layer base {
   :root {
-    --bg-dark: #0f172a;
-    --bg-card: rgba(30, 41, 59, 0.7);
-    --border-color: rgba(255, 255, 255, 0.1);
-    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-    --accent-glow: rgba(99, 102, 241, 0.35);
+    --nb-black: #050505;
+    --nb-bg: #F7F4EA;
+    --nb-card: #FFFFFF;
+    --nb-green: #00A86B;
+    --nb-blue: #2878FF;
+    --nb-yellow: #FFD43B;
+    --nb-red: #FF5A4F;
+    --nb-purple: #9333EA;
   }
 
   body {
-    background-color: #0b0f19;
-    color: #f8fafc;
+    background-color: #F7F4EA;
+    color: #050505;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     min-height: 100vh;
     margin: 0;
@@ -19,66 +22,198 @@
   }
 }
 
-/* Glassmorphism utility */
-.glass-panel {
-  background: rgba(17, 24, 39, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.1);
+/* Neo-Brutalist Grid Background Pattern */
+.brutalist-grid-bg {
+  background-color: #F7F4EA;
+  background-image: radial-gradient(#050505 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Card Primitives */
+.brutalist-card {
+  border: 3px solid #050505;
+  box-shadow: 5px 5px 0px #050505;
+  border-radius: 4px;
+  transition: all 0.15s ease;
 }
 
-.gradient-btn {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-  background-size: 200% 200%;
-  transition: all 0.3s ease;
+.brutalist-card-lg {
+  border: 4px solid #050505;
+  box-shadow: 7px 7px 0px #050505;
+  border-radius: 4px;
+  transition: all 0.15s ease;
 }
 
-.gradient-btn:hover {
-  background-position: right center;
-  box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
-  transform: translateY(-1px);
+/* Card Color Variants */
+.brutalist-card-white {
+  background-color: #FFFFFF;
+  color: #050505;
 }
 
-.gradient-btn:active {
-  transform: translateY(0);
+.brutalist-card-yellow {
+  background-color: #FFD43B;
+  color: #050505;
 }
 
-.glow-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
+.brutalist-card-blue {
+  background-color: #2878FF;
+  color: #FFFFFF;
 }
 
-.glow-orb-1 {
-  position: absolute;
-  top: -10%;
-  left: 20%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.18) 0%, rgba(0, 0, 0, 0) 70%);
-  border-radius: 50%;
-  filter: blur(50px);
+.brutalist-card-green {
+  background-color: #00A86B;
+  color: #FFFFFF;
 }
 
-.glow-orb-2 {
-  position: absolute;
-  bottom: 10%;
-  right: 15%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
-  border-radius: 50%;
-  filter: blur(60px);
+.brutalist-card-red {
+  background-color: #FF5A4F;
+  color: #FFFFFF;
+}
+
+.brutalist-card-offwhite {
+  background-color: #FAF8F2;
+  color: #050505;
+}
+
+/* Button Primitives with Tactile Press Effect */
+.brutalist-btn {
+  border: 3px solid #050505;
+  box-shadow: 4px 4px 0px #050505;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  cursor: pointer;
+  display: inline-flex;
+  items-center: center;
+  justify-content: center;
+}
+
+.brutalist-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #050505;
+}
+
+.brutalist-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #050505;
+}
+
+/* Button Color Variants */
+.brutalist-btn-green {
+  background-color: #00A86B;
+  color: #FFFFFF;
+}
+.brutalist-btn-green:hover {
+  background-color: #00935d;
+}
+
+.brutalist-btn-blue {
+  background-color: #2878FF;
+  color: #FFFFFF;
+}
+.brutalist-btn-blue:hover {
+  background-color: #1e63db;
+}
+
+.brutalist-btn-yellow {
+  background-color: #FFD43B;
+  color: #050505;
+}
+.brutalist-btn-yellow:hover {
+  background-color: #f5c72b;
+}
+
+.brutalist-btn-red {
+  background-color: #FF5A4F;
+  color: #FFFFFF;
+}
+.brutalist-btn-red:hover {
+  background-color: #e0453a;
+}
+
+.brutalist-btn-white {
+  background-color: #FFFFFF;
+  color: #050505;
+}
+.brutalist-btn-white:hover {
+  background-color: #F7F4EA;
+}
+
+.brutalist-btn-black {
+  background-color: #050505;
+  color: #FFFFFF;
+}
+.brutalist-btn-black:hover {
+  background-color: #1e1e1e;
+}
+
+/* Form & Input Primitives */
+.brutalist-input {
+  border: 3px solid #050505;
+  border-radius: 4px;
+  background-color: #FAF8F2;
+  color: #050505;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.brutalist-input:focus {
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 0px #050505;
+  border-color: #050505;
+}
+
+/* Badge Primitives */
+.brutalist-badge {
+  border: 2px solid #050505;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 2px 2px 0px #050505;
+}
+
+.brutalist-badge-green {
+  background-color: #00A86B;
+  color: #FFFFFF;
+}
+
+.brutalist-badge-blue {
+  background-color: #2878FF;
+  color: #FFFFFF;
+}
+
+.brutalist-badge-yellow {
+  background-color: #FFD43B;
+  color: #050505;
+}
+
+.brutalist-badge-red {
+  background-color: #FF5A4F;
+  color: #FFFFFF;
+}
+
+.brutalist-badge-white {
+  background-color: #FFFFFF;
+  color: #050505;
+}
+
+/* Custom Scrollbar for Neo-Brutalist Aesthetic */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F4EA;
+  border-left: 2px solid #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #050505;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2878FF;
 }

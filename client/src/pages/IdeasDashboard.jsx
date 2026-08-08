@@ -161,93 +161,88 @@ const IdeasDashboard = () => {
   const completionRate = stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
 
   return (
-    <div className="w-full space-y-8 animate-fadeIn">
+    <div className="w-full space-y-8">
       {/* Toast Notification */}
       {toast.message && (
         <div
-          className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl shadow-2xl border backdrop-blur-md flex items-center gap-3 transition-all ${
+          className={`fixed bottom-6 right-6 z-50 p-4 brutalist-card flex items-center gap-3 font-black text-xs uppercase shadow-[4px_4px_0_#050505] ${
             toast.type === 'error'
-              ? 'bg-rose-950/90 border-rose-500/30 text-rose-200'
-              : 'bg-emerald-950/90 border-emerald-500/30 text-emerald-200'
+              ? 'bg-[#FF5A4F] text-white'
+              : 'bg-[#00A86B] text-white'
           }`}
         >
           {toast.type === 'error' ? (
-            <svg className="w-5 h-5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <svg className="w-5 h-5 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
           ) : (
-            <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+            <svg className="w-5 h-5 stroke-white shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
             </svg>
           )}
-          <span className="text-sm font-medium">{toast.message}</span>
+          <span>{toast.message}</span>
         </div>
       )}
 
       {/* Dashboard Stats Overview Header */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Total Ideas */}
-        <div className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+        <div className="brutalist-card brutalist-card-yellow p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Ideas</span>
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M96 12L9 12" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
+            <span className="text-xs font-black uppercase tracking-wider text-[#050505]/80">Total Ideas</span>
+            <div className="w-8 h-8 bg-white border-2 border-[#050505] shadow-[2px_2px_0_#050505] text-[#050505] flex items-center justify-center font-black">
+              #
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-slate-100">{stats.total}</p>
+          <p className="text-3xl font-black text-[#050505]">{stats.total}</p>
         </div>
 
         {/* In Progress */}
-        <div className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+        <div className="brutalist-card brutalist-card-blue p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">In Progress</span>
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center">
+            <span className="text-xs font-black uppercase tracking-wider text-white/90">In Progress</span>
+            <div className="w-8 h-8 bg-[#050505] border-2 border-white shadow-[2px_2px_0_#ffffff] text-white flex items-center justify-center font-black">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-slate-100">{stats.inProgress}</p>
+          <p className="text-3xl font-black text-white">{stats.inProgress}</p>
         </div>
 
         {/* Completed */}
-        <div className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+        <div className="brutalist-card brutalist-card-green p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Completed</span>
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <span className="text-xs font-black uppercase tracking-wider text-white/90">Completed</span>
+            <div className="w-8 h-8 bg-[#050505] border-2 border-white shadow-[2px_2px_0_#ffffff] text-white flex items-center justify-center font-black">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
               </svg>
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-slate-100">{stats.completed}</p>
+          <p className="text-3xl font-black text-white">{stats.completed}</p>
         </div>
 
         {/* High Priority */}
-        <div className="glass-panel p-5 rounded-2xl border border-slate-800/80">
+        <div className="brutalist-card brutalist-card-red p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">High Priority</span>
-            <div className="w-8 h-8 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
+            <span className="text-xs font-black uppercase tracking-wider text-white/90">High Priority</span>
+            <div className="w-8 h-8 bg-[#050505] border-2 border-white shadow-[2px_2px_0_#ffffff] text-white flex items-center justify-center font-black">
+              !
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-slate-100">{stats.highPriority}</p>
+          <p className="text-3xl font-black text-white">{stats.highPriority}</p>
         </div>
 
         {/* Completion Progress Metric Card */}
-        <div className="glass-panel p-5 rounded-2xl border border-slate-800/80 flex flex-col justify-between">
+        <div className="brutalist-card brutalist-card-white p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Completion Rate</span>
-            <span className="text-sm font-bold text-emerald-400">{completionRate}%</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#050505]/70">Completion</span>
+            <span className="text-base font-black text-[#00A86B]">{completionRate}%</span>
           </div>
-          <div className="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden mt-3">
+          <div className="w-full bg-[#FAF8F2] h-4 border-2 border-[#050505] overflow-hidden mt-3">
             <div
-              className="h-full gradient-btn transition-all duration-500 rounded-full"
+              className="h-full bg-[#00A86B] transition-all duration-500"
               style={{ width: `${completionRate}%` }}
             ></div>
           </div>
@@ -255,29 +250,29 @@ const IdeasDashboard = () => {
       </div>
 
       {/* Control Bar: Search, Filters, View Modes, Create Button */}
-      <div className="glass-panel p-6 rounded-2xl border border-slate-800/80 space-y-4">
+      <div className="brutalist-card-lg brutalist-card-white p-6 space-y-4">
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
           {/* Search Box */}
           <div className="relative flex-1">
             <svg
-              className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+              className="w-5 h-5 text-[#050505] absolute left-3.5 top-1/2 -translate-y-1/2"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search ideas by title, description, or tags..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 placeholder:text-slate-500 transition-all"
+              className="brutalist-input w-full pl-10 pr-4 py-2.5 text-sm"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-xs"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-black text-[#050505] uppercase hover:underline"
               >
                 Clear
               </button>
@@ -286,31 +281,31 @@ const IdeasDashboard = () => {
 
           <div className="flex items-center gap-3">
             {/* View Mode Toggle Switcher */}
-            <div className="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 shrink-0">
+            <div className="flex items-center bg-[#FAF8F2] p-1 border-3 border-[#050505] shrink-0">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+                className={`p-2 font-black text-xs uppercase transition-all ${
                   viewMode === 'grid'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#2878FF] text-white border-2 border-[#050505] shadow-[2px_2px_0_#050505]'
+                    : 'text-[#050505] hover:bg-white'
                 }`}
                 title="Grid View"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                 </svg>
               </button>
               <button
                 onClick={() => setViewMode('list')}
-                className={`p-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
+                className={`p-2 font-black text-xs uppercase transition-all ${
                   viewMode === 'list'
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#2878FF] text-white border-2 border-[#050505] shadow-[2px_2px_0_#050505]'
+                    : 'text-[#050505] hover:bg-white'
                 }`}
                 title="Compact List View"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
             </div>
@@ -318,10 +313,10 @@ const IdeasDashboard = () => {
             {/* "+ Create Idea" Button */}
             <button
               onClick={handleOpenCreateModal}
-              className="gradient-btn px-5 py-2.5 rounded-xl text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/20 whitespace-nowrap shrink-0 cursor-pointer"
+              className="brutalist-btn brutalist-btn-green px-5 py-2.5 text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              <svg className="w-5 h-5 stroke-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 4v16m8-8H4" />
               </svg>
               <span>Create Idea</span>
             </button>
@@ -329,18 +324,18 @@ const IdeasDashboard = () => {
         </div>
 
         {/* Filter & Sort Selectors */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800/60">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t-3 border-[#050505]">
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 mb-1 uppercase tracking-wider">
+            <label className="block text-[11px] font-black text-[#050505] mb-1 uppercase tracking-wider">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+              className="brutalist-input w-full px-3 py-2 text-xs font-black"
             >
               {CATEGORY_OPTIONS.map((cat) => (
-                <option key={cat} value={cat} className="bg-slate-900 text-slate-200">
+                <option key={cat} value={cat} className="bg-white text-[#050505]">
                   {cat}
                 </option>
               ))}
@@ -348,16 +343,16 @@ const IdeasDashboard = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 mb-1 uppercase tracking-wider">
+            <label className="block text-[11px] font-black text-[#050505] mb-1 uppercase tracking-wider">
               Priority
             </label>
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+              className="brutalist-input w-full px-3 py-2 text-xs font-black"
             >
               {PRIORITY_OPTIONS.map((pri) => (
-                <option key={pri} value={pri} className="bg-slate-900 text-slate-200">
+                <option key={pri} value={pri} className="bg-white text-[#050505]">
                   {pri}
                 </option>
               ))}
@@ -365,16 +360,16 @@ const IdeasDashboard = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 mb-1 uppercase tracking-wider">
+            <label className="block text-[11px] font-black text-[#050505] mb-1 uppercase tracking-wider">
               Status
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+              className="brutalist-input w-full px-3 py-2 text-xs font-black"
             >
               {STATUS_OPTIONS.map((st) => (
-                <option key={st} value={st} className="bg-slate-900 text-slate-200">
+                <option key={st} value={st} className="bg-white text-[#050505]">
                   {st}
                 </option>
               ))}
@@ -382,45 +377,45 @@ const IdeasDashboard = () => {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-slate-400 mb-1 uppercase tracking-wider">
+            <label className="block text-[11px] font-black text-[#050505] mb-1 uppercase tracking-wider">
               Sort By
             </label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+              className="brutalist-input w-full px-3 py-2 text-xs font-black"
             >
-              <option value="newest" className="bg-slate-900 text-slate-200">Newest First</option>
-              <option value="oldest" className="bg-slate-900 text-slate-200">Oldest First</option>
-              <option value="priority_desc" className="bg-slate-900 text-slate-200">Priority (High to Low)</option>
-              <option value="priority_asc" className="bg-slate-900 text-slate-200">Priority (Low to High)</option>
-              <option value="title_asc" className="bg-slate-900 text-slate-200">Title (A-Z)</option>
-              <option value="title_desc" className="bg-slate-900 text-slate-200">Title (Z-A)</option>
+              <option value="newest" className="bg-white text-[#050505]">Newest First</option>
+              <option value="oldest" className="bg-white text-[#050505]">Oldest First</option>
+              <option value="priority_desc" className="bg-white text-[#050505]">Priority (High to Low)</option>
+              <option value="priority_asc" className="bg-white text-[#050505]">Priority (Low to High)</option>
+              <option value="title_asc" className="bg-white text-[#050505]">Title (A-Z)</option>
+              <option value="title_desc" className="bg-white text-[#050505]">Title (Z-A)</option>
             </select>
           </div>
         </div>
 
         {/* Dynamic Tag Filter Cloud */}
         {(availableTags.length > 0 || activeTag) && (
-          <div className="pt-2 border-t border-slate-800/60 flex items-center gap-2 flex-wrap text-xs">
-            <span className="text-slate-400 font-medium">Filter by Tag:</span>
+          <div className="pt-3 border-t-3 border-[#050505] flex items-center gap-2 flex-wrap text-xs">
+            <span className="text-[#050505] font-black uppercase">Filter by Tag:</span>
             {activeTag && (
               <button
                 onClick={() => setActiveTag('')}
-                className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-indigo-500/20"
+                className="brutalist-btn brutalist-btn-blue px-2.5 py-1 text-xs font-black flex items-center gap-1.5 uppercase"
               >
                 <span>#{activeTag}</span>
-                <span className="text-indigo-200 hover:text-white font-bold">&times;</span>
+                <span className="text-white font-black">&times;</span>
               </button>
             )}
             {availableTags.map((tag) => (
               <button
                 key={tag}
                 onClick={() => handleTagClick(tag)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                className={`px-2.5 py-1 text-xs font-black border-2 border-[#050505] transition-all uppercase cursor-pointer ${
                   activeTag === tag
                     ? 'hidden'
-                    : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-indigo-500/40 hover:text-indigo-300'
+                    : 'bg-white text-[#050505] hover:bg-[#FFD43B] shadow-[2px_2px_0_#050505]'
                 }`}
               >
                 #{tag}
@@ -433,34 +428,29 @@ const IdeasDashboard = () => {
       {/* Idea Content List / Grid / Loading / Empty State */}
       {loading ? (
         <div className="min-h-[40vh] flex flex-col items-center justify-center gap-3">
-          <div className="w-10 h-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-          <p className="text-xs text-slate-400 font-medium">Fetching ideas from IdeaVault...</p>
+          <div className="brutalist-card brutalist-card-white p-8 flex flex-col items-center gap-3">
+            <div className="w-10 h-10 border-4 border-[#050505] border-t-[#00A86B] rounded-full animate-spin"></div>
+            <p className="text-xs font-black text-[#050505] uppercase">Fetching ideas from IdeaVault...</p>
+          </div>
         </div>
       ) : error ? (
-        <div className="glass-panel p-8 rounded-2xl border border-rose-500/30 text-center space-y-3">
-          <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 mx-auto flex items-center justify-center">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </div>
-          <p className="text-slate-300 font-medium text-sm">{error}</p>
+        <div className="brutalist-card-lg brutalist-card-red p-8 text-center space-y-3">
+          <p className="font-black text-base uppercase text-white">{error}</p>
           <button
             onClick={fetchIdeas}
-            className="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 text-xs font-semibold hover:bg-slate-700 transition-colors"
+            className="brutalist-btn brutalist-btn-white px-4 py-2 text-xs font-black uppercase"
           >
             Retry
           </button>
         </div>
       ) : ideas.length === 0 ? (
-        <div className="glass-panel p-12 rounded-2xl border border-slate-800 text-center space-y-4">
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 mx-auto flex items-center justify-center">
-            <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-            </svg>
+        <div className="brutalist-card-lg brutalist-card-white p-12 text-center space-y-4">
+          <div className="w-16 h-16 bg-[#FFD43B] border-3 border-[#050505] shadow-[4px_4px_0_#050505] text-[#050505] mx-auto flex items-center justify-center font-black text-2xl">
+            💡
           </div>
-          <div className="max-w-sm mx-auto">
-            <h3 className="text-lg font-bold text-slate-200">No ideas found</h3>
-            <p className="text-xs text-slate-400 mt-1">
+          <div className="max-w-sm mx-auto space-y-1">
+            <h3 className="text-xl font-black text-[#050505] uppercase">No ideas found</h3>
+            <p className="text-xs font-bold text-[#050505]/80">
               {search || category !== 'All' || priority !== 'All' || status !== 'All' || activeTag
                 ? 'No ideas match your current search or filter criteria. Try resetting filters.'
                 : 'Your vault is currently empty. Start by creating your first brilliant idea!'}
@@ -469,14 +459,14 @@ const IdeasDashboard = () => {
           {search || category !== 'All' || priority !== 'All' || status !== 'All' || activeTag ? (
             <button
               onClick={resetAllFilters}
-              className="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-semibold transition-colors"
+              className="brutalist-btn brutalist-btn-yellow px-5 py-2.5 text-xs font-black uppercase"
             >
               Reset All Filters
             </button>
           ) : (
             <button
               onClick={handleOpenCreateModal}
-              className="gradient-btn px-5 py-2.5 rounded-xl text-white font-semibold text-sm shadow-lg shadow-indigo-500/20"
+              className="brutalist-btn brutalist-btn-green px-6 py-3 text-white font-black text-sm uppercase tracking-wider"
             >
               + Create First Idea
             </button>
@@ -487,7 +477,7 @@ const IdeasDashboard = () => {
           className={
             viewMode === 'grid'
               ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'
-              : 'space-y-3'
+              : 'space-y-4'
           }
         >
           {ideas.map((idea) => (
@@ -526,21 +516,19 @@ const IdeasDashboard = () => {
 
       {/* Delete Confirmation Modal */}
       {deletingIdea && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-          <div className="glass-panel w-full max-w-md rounded-2xl p-6 border border-slate-700 space-y-4">
-            <div className="flex items-center gap-3 text-rose-400">
-              <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/70">
+          <div className="brutalist-card-lg brutalist-card-white w-full max-w-md p-6 space-y-4">
+            <div className="flex items-center gap-3 text-[#FF5A4F]">
+              <div className="w-10 h-10 bg-[#FF5A4F] border-2 border-[#050505] shadow-[2px_2px_0_#050505] flex items-center justify-center text-white font-black shrink-0">
+                !
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-100">Delete Idea?</h3>
-                <p className="text-xs text-slate-400">This action cannot be undone.</p>
+                <h3 className="text-lg font-black text-[#050505] uppercase">Delete Idea?</h3>
+                <p className="text-xs font-bold text-[#050505]/70">This action cannot be undone.</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800 font-medium">
+            <p className="text-xs font-black text-[#050505] bg-[#FAF8F2] p-3 border-2 border-[#050505] font-mono">
               "{deletingIdea.title}"
             </p>
 
@@ -548,18 +536,18 @@ const IdeasDashboard = () => {
               <button
                 onClick={() => setDeletingIdea(null)}
                 disabled={deleteLoading}
-                className="px-4 py-2 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-xs font-medium transition-colors"
+                className="brutalist-btn brutalist-btn-white px-4 py-2 text-xs font-black uppercase"
               >
                 Cancel
               </button>
               <button
                 onClick={confirmDeleteIdea}
                 disabled={deleteLoading}
-                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold shadow-lg shadow-rose-600/20 disabled:opacity-50 flex items-center gap-2 transition-colors"
+                className="brutalist-btn brutalist-btn-red px-5 py-2 text-xs font-black uppercase flex items-center gap-2"
               >
                 {deleteLoading ? (
                   <>
-                    <div className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                     <span>Deleting...</span>
                   </>
                 ) : (

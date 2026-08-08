@@ -90,27 +90,24 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
-      <div className="glass-panel w-full max-w-xl rounded-2xl overflow-hidden shadow-2xl border border-slate-700/60 relative">
-        {/* Header gradient bar */}
-        <div className="h-1.5 gradient-btn w-full"></div>
-
-        {/* Modal Header */}
-        <div className="p-6 pb-4 flex items-center justify-between border-b border-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/70">
+      <div className="brutalist-card-lg w-full max-w-xl bg-white relative overflow-hidden">
+        {/* Header Strip */}
+        <div className="bg-[#FFD43B] border-b-3 border-[#050505] p-5 flex items-center justify-between text-[#050505]">
           <div>
-            <h2 className="text-xl font-bold text-slate-100">
+            <h2 className="text-xl font-black uppercase tracking-tight">
               {isEditing ? 'Edit Idea' : 'Create New Idea'}
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs font-extrabold text-[#050505]/80 uppercase mt-0.5">
               {isEditing ? 'Update your idea details below' : 'Capture your new concept into IdeaVault'}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 bg-white border-2 border-[#050505] shadow-[2px_2px_0_#050505] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none text-[#050505] font-black flex items-center justify-center transition-all cursor-pointer"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -118,9 +115,9 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           {error && (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs flex items-center gap-2">
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <div className="p-3.5 bg-[#FF5A4F] text-white border-3 border-[#050505] shadow-[3px_3px_0_#050505] text-xs font-extrabold flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <span>{error}</span>
             </div>
@@ -128,8 +125,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
 
           {/* Title */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Title <span className="text-rose-400">*</span>
+            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+              Title <span className="text-[#FF5A4F]">*</span>
             </label>
             <input
               type="text"
@@ -137,7 +134,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
               value={formData.title}
               onChange={handleChange}
               placeholder="e.g. AI-Powered Meal Planner"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600"
+              className="brutalist-input w-full px-3.5 py-2.5 text-sm"
               required
             />
           </div>
@@ -145,17 +142,17 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
           {/* Category & Tags Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
                 Category
               </label>
               <select
                 name="category"
                 value={formData.category}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition-all"
+                className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
                 {CATEGORY_OPTIONS.map((cat) => (
-                  <option key={cat} value={cat} className="bg-slate-900 text-slate-100">
+                  <option key={cat} value={cat} className="bg-white text-[#050505] font-black">
                     {cat}
                   </option>
                 ))}
@@ -163,8 +160,8 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
-                Tags <span className="text-slate-500 font-normal">(comma separated)</span>
+              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+                Tags <span className="text-[#050505]/60 font-semibold">(comma separated)</span>
               </label>
               <input
                 type="text"
@@ -172,15 +169,15 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
                 value={formData.tags}
                 onChange={handleChange}
                 placeholder="e.g. ai, react, startup"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition-all placeholder:text-slate-600"
+                className="brutalist-input w-full px-3.5 py-2.5 text-sm"
               />
             </div>
           </div>
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Description <span className="text-rose-400">*</span>
+            <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
+              Description <span className="text-[#FF5A4F]">*</span>
             </label>
             <textarea
               name="description"
@@ -188,7 +185,7 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
               value={formData.description}
               onChange={handleChange}
               placeholder="Describe your idea in detail, what problem it solves, key features..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder:text-slate-600 resize-none"
+              className="brutalist-input w-full px-3.5 py-2.5 text-sm resize-none"
               required
             />
           </div>
@@ -196,56 +193,56 @@ const IdeaFormModal = ({ isOpen, onClose, onSuccess, initialData = null }) => {
           {/* Priority & Status Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
                 Priority
               </label>
               <select
                 name="priority"
                 value={formData.priority}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition-all"
+                className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
-                <option value="Low" className="bg-slate-900 text-slate-100">Low</option>
-                <option value="Medium" className="bg-slate-900 text-slate-100">Medium</option>
-                <option value="High" className="bg-slate-900 text-slate-100">High</option>
+                <option value="Low" className="bg-white text-[#050505]">Low</option>
+                <option value="Medium" className="bg-white text-[#050505]">Medium</option>
+                <option value="High" className="bg-white text-[#050505]">High</option>
               </select>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-black text-[#050505] uppercase tracking-wider mb-1">
                 Status
               </label>
               <select
                 name="status"
                 value={formData.status}
                 onChange={handleChange}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500 transition-all"
+                className="brutalist-input w-full px-3.5 py-2.5 text-sm font-black"
               >
-                <option value="Draft" className="bg-slate-900 text-slate-100">Draft</option>
-                <option value="In Progress" className="bg-slate-900 text-slate-100">In Progress</option>
-                <option value="Completed" className="bg-slate-900 text-slate-100">Completed</option>
-                <option value="Archived" className="bg-slate-900 text-slate-100">Archived</option>
+                <option value="Draft" className="bg-white text-[#050505]">Draft</option>
+                <option value="In Progress" className="bg-white text-[#050505]">In Progress</option>
+                <option value="Completed" className="bg-white text-[#050505]">Completed</option>
+                <option value="Archived" className="bg-white text-[#050505]">Archived</option>
               </select>
             </div>
           </div>
 
           {/* Form Actions */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t-3 border-[#050505]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-sm font-medium transition-colors"
+              className="brutalist-btn brutalist-btn-white px-4 py-2 text-xs uppercase tracking-wider font-black"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="gradient-btn px-5 py-2 rounded-xl text-white text-sm font-semibold shadow-lg shadow-indigo-500/20 disabled:opacity-50 flex items-center gap-2"
+              className="brutalist-btn brutalist-btn-green px-5 py-2 text-xs uppercase tracking-wider font-black flex items-center gap-2"
             >
               {loading ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                   <span>Saving...</span>
                 </>
               ) : (
